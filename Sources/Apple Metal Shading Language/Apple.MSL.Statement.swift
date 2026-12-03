@@ -1,4 +1,4 @@
-extension Metal {
+extension Apple.MSL {
     /// A statement.
     public indirect enum Statement: Sendable, Hashable {
         case declare(Kind, String, Expression?)
@@ -18,7 +18,7 @@ extension Metal {
     }
 }
 
-extension Metal.Statement {
+extension Apple.MSL.Statement {
     /// The statement's lines, each indented by `depth` steps.
     func lines(_ depth: Int) -> [String] {
         let indent = String(repeating: "    ", count: depth)

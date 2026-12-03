@@ -1,4 +1,4 @@
-extension Metal {
+extension Apple.MSL {
     /// A function.
     public struct Function: Sendable, Hashable {
         public var role: Role
@@ -17,7 +17,7 @@ extension Metal {
     }
 }
 
-extension Metal.Function {
+extension Apple.MSL.Function {
     /// What a function is declared as, by its spelling.
     public enum Role: String, Sendable, Hashable, CaseIterable {
         case kernel = "kernel"
@@ -30,11 +30,11 @@ extension Metal.Function {
 
     /// A parameter, with its attribute when it has one.
     public struct Parameter: Sendable, Hashable {
-        public var kind: Metal.Kind
+        public var kind: Apple.MSL.Kind
         public var name: String
         public var attribute: Attribute?
 
-        public init(_ kind: Metal.Kind, _ name: String, _ attribute: Attribute? = nil) {
+        public init(_ kind: Apple.MSL.Kind, _ name: String, _ attribute: Attribute? = nil) {
             self.kind = kind
             self.name = name
             self.attribute = attribute

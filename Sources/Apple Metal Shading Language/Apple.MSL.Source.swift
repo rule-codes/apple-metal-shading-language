@@ -1,4 +1,4 @@
-extension Metal {
+extension Apple.MSL {
     /// Source text: declarations in order.
     public struct Source: Sendable, Hashable {
         public var items: [Item]
@@ -9,15 +9,15 @@ extension Metal {
     }
 }
 
-extension Metal.Source {
+extension Apple.MSL.Source {
     /// A declaration.
     public enum Item: Sendable, Hashable {
-        case structure(Metal.Structure)
+        case structure(Apple.MSL.Structure)
         /// An array of constants.
-        case constants(Metal.Scalar, String, [Metal.Expression])
+        case constants(Apple.MSL.Scalar, String, [Apple.MSL.Expression])
         /// A function's first line, so that it can be called before its body.
-        case forward(Metal.Function)
-        case function(Metal.Function)
+        case forward(Apple.MSL.Function)
+        case function(Apple.MSL.Function)
     }
 
     /// The text, without the standard library's include.

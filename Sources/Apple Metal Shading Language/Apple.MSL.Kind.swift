@@ -1,4 +1,4 @@
-extension Metal {
+extension Apple.MSL {
     /// A type.
     public indirect enum Kind: Sendable, Hashable {
         case void
@@ -16,7 +16,7 @@ extension Metal {
     }
 }
 
-extension Metal.Kind {
+extension Apple.MSL.Kind {
     public static let int = Self.scalar(.int)
     public static let uint = Self.scalar(.uint)
     public static let long = Self.scalar(.long)
@@ -24,7 +24,7 @@ extension Metal.Kind {
     public static let float = Self.scalar(.float)
 }
 
-extension Metal.Kind: CustomStringConvertible {
+extension Apple.MSL.Kind: CustomStringConvertible {
     public var description: String {
         switch self {
         case .void: "void"

@@ -1,15 +1,15 @@
-import Metal_Standard
+import Apple_Metal_Shading_Language
 import Testing
 
-enum `Metal Tests` {}
+enum `Apple.MSL Tests` {}
 
-extension `Metal Tests` {
+extension `Apple.MSL Tests` {
     @Suite
     struct Source {
         @Test
         func `A kernel is written with its attributes, and operands in parentheses`() {
-            let sum = Metal.Expression.binary(.binary(.name("a"), .plus, .uint(1)), .times, .float(0x3F80_0000))
-            let kernel = Metal.Function(
+            let sum = Apple.MSL.Expression.binary(.binary(.name("a"), .plus, .uint(1)), .times, .float(0x3F80_0000))
+            let kernel = Apple.MSL.Function(
                 role: .kernel,
                 result: .void,
                 name: "run",
@@ -22,7 +22,7 @@ extension `Metal Tests` {
                 ]
             )
             #expect(
-                Metal.Source([.function(kernel)]).text == """
+                Apple.MSL.Source([.function(kernel)]).text == """
                     kernel void run(device const uint * b0 [[buffer(0)]], uint2 id [[thread_position_in_grid]]) {
                         #pragma METAL fp contract(off)
                         uint a = b0[id.x];
@@ -39,18 +39,18 @@ extension `Metal Tests` {
 
         @Test
         func `A vertex and a fragment stage are written with what one hands the other, a texture and a sampler`() {
-            let handed = Metal.Structure(
+            let handed = Apple.MSL.Structure(
                 name: "Handed",
                 members: [.init(.vector(.float, 4), "position", at: .position), .init(.uint, "shape", at: .place(0, flat: true))]
             )
-            let corner = Metal.Function(
+            let corner = Apple.MSL.Function(
                 role: .vertex,
                 result: .structure("Handed"),
                 name: "corner",
                 parameters: [.init(.uint, "vertex", .vertexID), .init(.uint, "instance", .instanceID)],
                 body: [.declare(.structure("Handed"), "out", nil), .return(.name("out"))]
             )
-            let pixel = Metal.Function(
+            let pixel = Apple.MSL.Function(
                 role: .fragment,
                 result: .vector(.float, 4),
                 name: "pixel",
@@ -61,7 +61,7 @@ extension `Metal Tests` {
                 body: [.return(.call("sheet.sample", [.name("between"), .member(.member(.name("handed"), "position"), "xy")]))]
             )
             #expect(
-                Metal.Source([.structure(handed), .function(corner), .function(pixel)]).text == """
+                Apple.MSL.Source([.structure(handed), .function(corner), .function(pixel)]).text == """
                     struct Handed {
                         float4 position [[position]];
                         uint shape [[user(locn0), flat]];

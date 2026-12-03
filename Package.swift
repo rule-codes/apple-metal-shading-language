@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "metal-standard",
+    name: "apple-metal-shading-language",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
-    products: [.library(name: "Metal Standard", targets: ["Metal Standard"])],
+    products: [.library(name: "Apple Metal Shading Language", targets: ["Apple Metal Shading Language"])],
     targets: [
-        .target(name: "Metal Standard"),
+        .target(name: "Apple Metal Shading Language"),
         .testTarget(
-            name: "Metal Standard Tests",
+            name: "Apple Metal Shading Language Tests",
             dependencies: [
-                .target(name: "Metal Standard")
+                .target(name: "Apple Metal Shading Language")
             ]
         ),
     ],

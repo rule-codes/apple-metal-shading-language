@@ -1,4 +1,4 @@
-extension Metal {
+extension Apple.MSL {
     /// An expression.
     public indirect enum Expression: Sendable, Hashable {
         case name(String)
@@ -22,7 +22,7 @@ extension Metal {
     }
 }
 
-extension Metal.Expression {
+extension Apple.MSL.Expression {
     /// A prefix operator, by its spelling.
     public enum Unary: String, Sendable, Hashable, CaseIterable {
         case minus = "-"
@@ -53,7 +53,7 @@ extension Metal.Expression {
     }
 }
 
-extension Metal.Expression: CustomStringConvertible {
+extension Apple.MSL.Expression: CustomStringConvertible {
     public var description: String {
         switch self {
         case .name(let name): name

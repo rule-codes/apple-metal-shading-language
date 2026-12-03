@@ -1,6 +1,6 @@
-# metal-standard
+# apple-metal-shading-language
 
-Use this package to build source text in Metal's shading language from values, as a code generator does. Start from `Metal.Source` and its `text`. It neither reads Metal text nor compiles it, and it has nothing of the Metal framework: no device, queue or buffer. A file that also imports Apple's `Metal` module names these types as `Metal_Standard::Metal`.
+Use this package to build source text in the Metal Shading Language from values, as a code generator does. Start from `Apple.MSL.Source` and its `text`. It neither reads Metal Shading Language text nor compiles it, and it has nothing of the Metal framework: no device, queue or buffer, so it can sit beside Apple's `Metal` module in one file.
 
 ## Laws
 
