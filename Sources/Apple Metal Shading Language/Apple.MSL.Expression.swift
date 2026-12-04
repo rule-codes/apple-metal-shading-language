@@ -22,37 +22,6 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Expression {
-    /// A prefix operator, by its spelling.
-    public enum Unary: String, Sendable, Hashable, CaseIterable {
-        case minus = "-"
-        case complement = "~"
-        case not = "!"
-    }
-
-    /// An infix operator, by its spelling.
-    public enum Binary: String, Sendable, Hashable, CaseIterable {
-        case plus = "+"
-        case minus = "-"
-        case times = "*"
-        case over = "/"
-        case remainder = "%"
-        case and = "&"
-        case or = "|"
-        case xor = "^"
-        case left = "<<"
-        case right = ">>"
-        case equal = "=="
-        case unequal = "!="
-        case less = "<"
-        case greater = ">"
-        case atMost = "<="
-        case atLeast = ">="
-        case both = "&&"
-        case either = "||"
-    }
-}
-
 extension Apple.MSL.Expression: CustomStringConvertible {
     public var description: String {
         switch self {

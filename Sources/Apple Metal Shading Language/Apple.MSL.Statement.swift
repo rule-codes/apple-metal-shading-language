@@ -28,9 +28,11 @@ extension Apple.MSL.Statement {
         case .array(let kind, let name, let count): return [indent + "\(kind) \(name)[\(count)];"]
         case .assign(let place, let value): return [indent + "\(place) = \(value);"]
         case .evaluate(let value): return [indent + "\(value);"]
+
         case .if(let condition, let then, let otherwise):
             let tail = otherwise.isEmpty ? [indent + "}"] : [indent + "} else {"] + inner(otherwise) + [indent + "}"]
             return [indent + "if (\(condition)) {"] + inner(then) + tail
+
         case .while(let condition, let body): return [indent + "while (\(condition)) {"] + inner(body) + [indent + "}"]
         case .once(let body): return [indent + "do {"] + inner(body) + [indent + "} while (false);"]
         case .break: return [indent + "break;"]

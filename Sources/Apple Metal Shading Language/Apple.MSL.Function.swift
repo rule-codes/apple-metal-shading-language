@@ -18,42 +18,6 @@ extension Apple.MSL {
 }
 
 extension Apple.MSL.Function {
-    /// What a function is declared as, by its spelling.
-    public enum Role: String, Sendable, Hashable, CaseIterable {
-        case kernel = "kernel"
-        case vertex = "vertex"
-        case fragment = "fragment"
-        case inner = "static"
-        case inlined = "static __attribute__((always_inline))"
-        case inline = "static inline"
-    }
-
-    /// A parameter, with its attribute when it has one.
-    public struct Parameter: Sendable, Hashable {
-        public var kind: Apple.MSL.Kind
-        public var name: String
-        public var attribute: Attribute?
-
-        public init(_ kind: Apple.MSL.Kind, _ name: String, _ attribute: Attribute? = nil) {
-            self.kind = kind
-            self.name = name
-            self.attribute = attribute
-        }
-    }
-
-    /// Where a kernel's parameter comes from.
-    public enum Attribute: Sendable, Hashable {
-        case buffer(Int)
-        case texture(Int)
-        case sampler(Int)
-        case vertexID
-        case instanceID
-        /// What the stage before handed on.
-        case stageIn
-        case threadPositionInGrid
-        case threadIndexInSimdgroup
-        case threadsPerSimdgroup
-    }
 
     /// The first line, without the body.
     var head: String {
