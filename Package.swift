@@ -5,8 +5,16 @@ let package = Package(
     name: "apple-metal-shading-language",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "Apple Metal Shading Language", targets: ["Apple Metal Shading Language"])],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main")
+    ],
     targets: [
-        .target(name: "Apple Metal Shading Language"),
+        .target(
+            name: "Apple Metal Shading Language",
+            dependencies: [
+                .product(name: "Cardinal", package: "cardinal")
+            ]
+        ),
         .testTarget(
             name: "Apple Metal Shading Language Tests",
             dependencies: [

@@ -36,8 +36,8 @@ extension Apple.MSL.Expression: CustomStringConvertible {
         case .pointer(let kind, let value): "((\(kind))\(value.operand))"
         case .member(let value, let name): "\(value.operand).\(name)"
         case .element(let value, let place): "\(value.operand)[\(place)]"
-        case .unary(let sign, let value): "\(sign.rawValue)\(value.operand)"
-        case .binary(let first, let sign, let second): "\(first.operand) \(sign.rawValue) \(second.operand)"
+        case .unary(let unary, let value): "\(unary.rawValue)\(value.operand)"
+        case .binary(let first, let binary, let second): "\(first.operand) \(binary.rawValue) \(second.operand)"
         case .conditional(let condition, let first, let second): "\(condition.operand) ? \(first.operand) : \(second.operand)"
         }
     }
