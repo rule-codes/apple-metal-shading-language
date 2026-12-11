@@ -1,25 +1,20 @@
 extension Apple.MSL {
-    /// A statement.
     public indirect enum Statement: Sendable, Hashable {
         case declare(Kind, String, Expression?)
-        /// An array of a number of elements.
         case array(Kind, String, Int)
         case assign(Expression, Expression)
         case evaluate(Expression)
         case `if`(Expression, [Self], else: [Self] = [])
         case `while`(Expression, [Self])
-        /// A block that runs once, and that `break` leaves.
         case once([Self])
         case `break`
         case `continue`
         case `return`(Expression?)
-        /// A `#pragma METAL` at the start of a block.
         case pragma(String)
     }
 }
 
 extension Apple.MSL.Statement {
-    /// The statement's lines, each indented by `depth` steps.
     func lines(_ depth: Int) -> [String] {
         let indent = String(repeating: "    ", count: depth)
         func inner(_ statements: [Self]) -> [String] { statements.flatMap { $0.lines(depth + 1) } }

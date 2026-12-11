@@ -1,5 +1,4 @@
 extension Apple.MSL {
-    /// A function.
     public struct Function: Sendable, Hashable {
         public var role: Role
         public var result: Kind
@@ -19,7 +18,6 @@ extension Apple.MSL {
 
 extension Apple.MSL.Function {
 
-    /// The first line, without the body.
     var head: String {
         let list = parameters.map { parameter in
             let attribute =

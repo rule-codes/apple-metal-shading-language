@@ -1,5 +1,4 @@
 extension Apple.MSL {
-    /// Source text: declarations in order.
     public struct Source: Sendable, Hashable {
         public var items: [Item]
 
@@ -11,7 +10,6 @@ extension Apple.MSL {
 
 extension Apple.MSL.Source {
 
-    /// The text, without the standard library's include.
     public var text: String {
         items.map { item in
             switch item {

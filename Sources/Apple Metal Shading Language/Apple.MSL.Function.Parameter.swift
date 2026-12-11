@@ -1,6 +1,5 @@
 extension Apple.MSL.Function {
 
-    /// A parameter, with its attribute when it has one.
     public struct Parameter: Sendable, Hashable {
         public var kind: Apple.MSL.Kind
         public var name: String

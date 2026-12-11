@@ -1,15 +1,10 @@
 extension Apple.MSL {
-    /// A type.
     public indirect enum Kind: Sendable, Hashable {
         case void
         case scalar(Scalar)
-        /// A vector of two to four scalars.
         case vector(Scalar, Int)
         case structure(String)
-        /// A texture of two dimensions, written as vectors of a scalar.
-        /// A texture of two dimensions: written at places, or read and sampled.
         case texture(Scalar, written: Bool = true)
-        /// What reads a texture between its texels.
         case sampler
         case pointer(Kind, Space, constant: Bool = false)
         case reference(Kind, Space, constant: Bool = false)

@@ -1,18 +1,13 @@
 extension Apple.MSL {
-    /// An expression.
     public indirect enum Expression: Sendable, Hashable {
         case name(String)
         case bool(Bool)
         case uint(UInt32)
         case ulong(UInt64)
-        /// A `float` by its bit pattern.
         case float(UInt32)
         case call(String, [Self])
-        /// A conversion, or a construction of a vector.
         case convert(Kind, [Self])
-        /// The same bits as another type.
         case bits(Kind, Self)
-        /// The same address as another type's.
         case pointer(Kind, Self)
         case member(Self, String)
         case element(Self, Self)
@@ -46,7 +41,6 @@ extension Apple.MSL.Expression: CustomStringConvertible {
         expressions.map { $0.description }.joined(separator: ", ")
     }
 
-    /// The text as an operand: in parentheses when it is compound.
     private var operand: String {
         switch self {
         case .unary, .binary, .conditional: "(\(self))"
