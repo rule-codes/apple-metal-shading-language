@@ -17,24 +17,31 @@ extension Apple.MSL {
 }
 
 extension Apple.MSL.Function {
-
-    var head: String {
-        let list = parameters.map { parameter in
-            let attribute =
-                switch parameter.attribute {
-                case .buffer(let index): " [[buffer(\(index))]]"
-                case .texture(let index): " [[texture(\(index))]]"
-                case .sampler(let index): " [[sampler(\(index))]]"
-                case .vertexID: " [[vertex_id]]"
-                case .instanceID: " [[instance_id]]"
-                case .stageIn: " [[stage_in]]"
-                case .threadPositionInGrid: " [[thread_position_in_grid]]"
-                case .threadIndexInSimdgroup: " [[thread_index_in_simdgroup]]"
-                case .threadsPerSimdgroup: " [[threads_per_simdgroup]]"
-                case nil: ""
-                }
-            return "\(parameter.kind) \(parameter.name)\(attribute)"
+    func writeHead(to text: inout String) {
+        text += role.rawValue
+        text += " "
+        text += result.description
+        text += " "
+        text += name
+        text += "("
+        for (index, parameter) in parameters.enumerated() {
+            if index > 0 { text += ", " }
+            text += parameter.kind.description
+            text += " "
+            text += parameter.name
+            switch parameter.attribute {
+            case .buffer(let index): text += " [[buffer(\(index))]]"
+            case .texture(let index): text += " [[texture(\(index))]]"
+            case .sampler(let index): text += " [[sampler(\(index))]]"
+            case .vertexID: text += " [[vertex_id]]"
+            case .instanceID: text += " [[instance_id]]"
+            case .stageIn: text += " [[stage_in]]"
+            case .threadPositionInGrid: text += " [[thread_position_in_grid]]"
+            case .threadIndexInSimdgroup: text += " [[thread_index_in_simdgroup]]"
+            case .threadsPerSimdgroup: text += " [[threads_per_simdgroup]]"
+            case nil: break
+            }
         }
-        return "\(role.rawValue) \(result) \(name)(\(list.joined(separator: ", ")))"
+        text += ")"
     }
 }

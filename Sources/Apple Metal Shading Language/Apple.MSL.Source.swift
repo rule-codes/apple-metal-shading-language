@@ -11,22 +11,39 @@ extension Apple.MSL {
 extension Apple.MSL.Source {
 
     public var text: String {
-        items.map { item in
+        var text = ""
+        for (index, item) in items.enumerated() {
+            if index > 0 { text += "\n" }
             switch item {
             case .structure(let structure):
-                (["struct \(structure.name) {"]
-                    + structure.members.map { "    \($0.kind) \($0.name)" + ($0.count.map { "[\($0)]" } ?? "") + ($0.attribute.map { " \($0)" } ?? "") + ";" } + ["};"])
-                    .joined(separator: "\n")
+                text += "struct \(structure.name) {\n"
+                for member in structure.members {
+                    text += "    \(member.kind) \(member.name)"
+                    if let count = member.count { text += "[\(count)]" }
+                    if let attribute = member.attribute { text += " \(attribute)" }
+                    text += ";\n"
+                }
+                text += "};\n"
 
             case .constants(let scalar, let name, let values):
-                "constant \(scalar.rawValue) \(name)[\(values.count)] = {\(values.map { $0.description }.joined(separator: ", "))};"
+                text += "constant \(scalar.rawValue) \(name)[\(values.count)] = {"
+                for (index, value) in values.enumerated() {
+                    if index > 0 { text += ", " }
+                    text += value.description
+                }
+                text += "};\n"
 
-            case .forward(let function): function.head + ";"
+            case .forward(let function):
+                function.writeHead(to: &text)
+                text += ";\n"
 
             case .function(let function):
-                ([function.head + " {"] + function.body.flatMap { $0.lines(1) } + ["}"]).joined(separator: "\n")
+                function.writeHead(to: &text)
+                text += " {\n"
+                for statement in function.body { statement.write(1, to: &text) }
+                text += "}\n"
             }
         }
-        .joined(separator: "\n\n") + "\n"
+        return text.isEmpty ? "\n" : text
     }
 }

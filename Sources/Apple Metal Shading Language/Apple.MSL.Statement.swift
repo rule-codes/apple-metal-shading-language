@@ -15,25 +15,42 @@ extension Apple.MSL {
 }
 
 extension Apple.MSL.Statement {
-    func lines(_ depth: Int) -> [String] {
-        let indent = String(repeating: "    ", count: depth)
-        func inner(_ statements: [Self]) -> [String] { statements.flatMap { $0.lines(depth + 1) } }
+    func write(_ depth: Int, to text: inout String) {
+        func line(_ content: String) {
+            for _ in 0..<depth { text += "    " }
+            text += content
+            text += "\n"
+        }
+        func inner(_ statements: [Self]) { for statement in statements { statement.write(depth + 1, to: &text) } }
         switch self {
-        case .declare(let kind, let name, let value): return [indent + "\(kind) \(name)" + (value.map { " = \($0)" } ?? "") + ";"]
-        case .array(let kind, let name, let count): return [indent + "\(kind) \(name)[\(count)];"]
-        case .assign(let place, let value): return [indent + "\(place) = \(value);"]
-        case .evaluate(let value): return [indent + "\(value);"]
+        case .declare(let kind, let name, let value): line("\(kind) \(name)" + (value.map { " = \($0)" } ?? "") + ";")
+        case .array(let kind, let name, let count): line("\(kind) \(name)[\(count)];")
+        case .assign(let place, let value): line("\(place) = \(value);")
+        case .evaluate(let value): line("\(value);")
 
         case .if(let condition, let then, let otherwise):
-            let tail = otherwise.isEmpty ? [indent + "}"] : [indent + "} else {"] + inner(otherwise) + [indent + "}"]
-            return [indent + "if (\(condition)) {"] + inner(then) + tail
+            line("if (\(condition)) {")
+            inner(then)
+            if !otherwise.isEmpty {
+                line("} else {")
+                inner(otherwise)
+            }
+            line("}")
 
-        case .while(let condition, let body): return [indent + "while (\(condition)) {"] + inner(body) + [indent + "}"]
-        case .once(let body): return [indent + "do {"] + inner(body) + [indent + "} while (false);"]
-        case .break: return [indent + "break;"]
-        case .continue: return [indent + "continue;"]
-        case .return(let value): return [indent + "return" + (value.map { " \($0)" } ?? "") + ";"]
-        case .pragma(let text): return [indent + "#pragma METAL \(text)"]
+        case .while(let condition, let body):
+            line("while (\(condition)) {")
+            inner(body)
+            line("}")
+
+        case .once(let body):
+            line("do {")
+            inner(body)
+            line("} while (false);")
+
+        case .break: line("break;")
+        case .continue: line("continue;")
+        case .return(let value): line("return" + (value.map { " \($0)" } ?? "") + ";")
+        case .pragma(let pragma): line("#pragma METAL \(pragma)")
         }
     }
 }
