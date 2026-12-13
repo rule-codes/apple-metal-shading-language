@@ -11,15 +11,5 @@ extension Apple.MSL.Structure {
             self.count = count
             self.attribute = attribute
         }
-
-        @available(*, deprecated, message: "rewrite: Member.init($0, $1, count: Cardinal(UInt($2)))")
-        public init(_ kind: Apple.MSL.Kind, _ name: String, count: Int) {
-            self.init(kind, name, count: Cardinal(UInt(count)))
-        }
-
-        @available(*, deprecated, message: "rewrite: Member.init($0, $1, count: Cardinal(UInt($2)), at: $3)")
-        public init(_ kind: Apple.MSL.Kind, _ name: String, count: Int, at attribute: Attribute?) {
-            self.init(kind, name, count: Cardinal(UInt(count)), at: attribute)
-        }
     }
 }
