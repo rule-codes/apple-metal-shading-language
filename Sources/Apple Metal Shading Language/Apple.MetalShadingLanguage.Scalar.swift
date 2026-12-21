@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public enum Scalar: String, Sendable, Hashable, CaseIterable {
         case bool
         case char

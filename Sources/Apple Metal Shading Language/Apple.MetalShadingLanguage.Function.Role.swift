@@ -1,4 +1,4 @@
-extension Apple.MSL.Function {
+extension Apple.MetalShadingLanguage.Function {
     public enum Role: String, Sendable, Hashable, CaseIterable {
         case kernel = "kernel"
         case vertex = "vertex"

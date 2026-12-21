@@ -1,4 +1,4 @@
-extension Apple.MSL.Function {
+extension Apple.MetalShadingLanguage.Function {
 
     public enum Attribute: Sendable, Hashable {
         case buffer(Int)

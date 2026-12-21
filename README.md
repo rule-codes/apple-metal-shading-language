@@ -20,7 +20,6 @@ Class: standard.
 
 ### Apple_Metal_Shading_Language
 
-- `Apple.MSL` (typealias)
 - `Apple.MetalShadingLanguage` (enum)
 - `Apple.MetalShadingLanguage.Expression` (enum)
 - `Apple.MetalShadingLanguage.Expression.Binary` (enum)

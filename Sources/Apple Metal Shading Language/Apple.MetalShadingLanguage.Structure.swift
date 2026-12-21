@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public struct Structure: Sendable, Hashable {
         public var name: String
         public var members: [Member]

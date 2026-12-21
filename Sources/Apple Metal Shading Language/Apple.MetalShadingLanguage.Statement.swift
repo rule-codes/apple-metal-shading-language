@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public indirect enum Statement: Sendable, Hashable {
         case declare(Kind, String, Expression?)
         case array(Kind, String, Int)
@@ -14,7 +14,7 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Statement {
+extension Apple.MetalShadingLanguage.Statement {
     func write(_ depth: Int, to text: inout String) {
         func line(_ a: String, _ b: String = "", _ c: String = "", _ d: String = "", _ e: String = "", _ f: String = "") {
             for _ in 0..<depth { text += "    " }

@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public struct Function: Sendable, Hashable {
         public var role: Role
         public var result: Kind
@@ -16,7 +16,7 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Function {
+extension Apple.MetalShadingLanguage.Function {
     func writeHead(to text: inout String) {
         text += role.rawValue
         text += " "

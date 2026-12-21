@@ -1,4 +1,4 @@
-extension Apple.MSL.Expression {
+extension Apple.MetalShadingLanguage.Expression {
 
     public enum Binary: String, Sendable, Hashable, CaseIterable {
         case plus = "+"

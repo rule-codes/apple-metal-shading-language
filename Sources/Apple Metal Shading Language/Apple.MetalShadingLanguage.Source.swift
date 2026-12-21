@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public struct Source: Sendable, Hashable {
         public var items: [Item]
 
@@ -8,7 +8,7 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Source {
+extension Apple.MetalShadingLanguage.Source {
 
     public var text: String {
         var text = ""
@@ -67,7 +67,7 @@ extension Apple.MSL.Source {
     }
 }
 
-extension Apple.MSL.Source.Item {
+extension Apple.MetalShadingLanguage.Source.Item {
     var size: Int {
         switch self {
         case .structure(let structure): 32 + structure.members.count * 64

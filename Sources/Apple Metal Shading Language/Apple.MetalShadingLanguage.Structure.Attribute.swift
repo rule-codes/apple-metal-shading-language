@@ -1,4 +1,4 @@
-extension Apple.MSL.Structure {
+extension Apple.MetalShadingLanguage.Structure {
 
     public enum Attribute: Sendable, Hashable {
         case position
@@ -6,7 +6,7 @@ extension Apple.MSL.Structure {
     }
 }
 
-extension Apple.MSL.Structure.Attribute: CustomStringConvertible {
+extension Apple.MetalShadingLanguage.Structure.Attribute: CustomStringConvertible {
     public var description: String {
         switch self {
         case .position: "[[position]]"

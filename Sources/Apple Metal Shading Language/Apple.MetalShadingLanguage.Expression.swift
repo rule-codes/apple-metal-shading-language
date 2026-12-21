@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public indirect enum Expression: Sendable, Hashable {
         case name(String)
         case bool(Bool)
@@ -17,7 +17,7 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Expression: CustomStringConvertible {
+extension Apple.MetalShadingLanguage.Expression: CustomStringConvertible {
     public var description: String {
         switch self {
         case .name(let name): name

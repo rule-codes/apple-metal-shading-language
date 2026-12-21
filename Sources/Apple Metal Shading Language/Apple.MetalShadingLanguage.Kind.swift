@@ -1,4 +1,4 @@
-extension Apple.MSL {
+extension Apple.MetalShadingLanguage {
     public indirect enum Kind: Sendable, Hashable {
         case void
         case scalar(Scalar)
@@ -11,7 +11,7 @@ extension Apple.MSL {
     }
 }
 
-extension Apple.MSL.Kind {
+extension Apple.MetalShadingLanguage.Kind {
     public static let int = Self.scalar(.int)
     public static let uint = Self.scalar(.uint)
     public static let long = Self.scalar(.long)
@@ -19,7 +19,7 @@ extension Apple.MSL.Kind {
     public static let float = Self.scalar(.float)
 }
 
-extension Apple.MSL.Kind: CustomStringConvertible {
+extension Apple.MetalShadingLanguage.Kind: CustomStringConvertible {
     public var description: String {
         switch self {
         case .void: "void"
