@@ -4,6 +4,13 @@ Use this package to build source text in the Metal Shading Language from values,
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/apple-metal-shading-language", branch: "main")`
+- `.product(name: "Apple Metal Shading Language", package: "apple-metal-shading-language")`
+
 ## Products
 
 - `Apple Metal Shading Language` (library)
