@@ -1,18 +1,13 @@
+import Product_Macro
+
 extension Apple.MetalShadingLanguage {
+    @Memberwise
     public struct Function: Sendable, Hashable {
         public var role: Role
         public var result: Kind
         public var name: String
         public var parameters: [Parameter]
         public var body: [Statement]
-
-        public init(role: Role, result: Kind, name: String, parameters: [Parameter], body: [Statement]) {
-            self.role = role
-            self.result = result
-            self.name = name
-            self.parameters = parameters
-            self.body = body
-        }
     }
 }
 
